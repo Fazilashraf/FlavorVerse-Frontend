@@ -1,0 +1,51 @@
+<div class="row">
+  <div class="col-3">
+    <app-sidebar></app-sidebar>
+  </div>
+  <div class="col-9">
+    <h2 class="text-center text-success mt-2">All Users Testimony Requests</h2>
+
+    <table class="table mt-4">
+      <thead>
+        <tr>
+          <th scope="col">#</th>
+          <th scope="col">User Name</th>
+          <th scope="col">User Email</th>
+          <th scope="col">Message</th>
+          <th scope="col">Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (item of testimonyList | paginate: { itemsPerPage: 6, currentPage: p }; track $index) {
+        <tr>
+          <th scope="row">{{$index+1}}</th>
+          <td>{{item.name}}</td>
+          <td>{{item.email}}</td>
+          <td>{{item.message}}</td>
+
+          @if (item.status=='Pending') {
+          <div class="d-flex">
+            <td><button (click)="updateStatus(item._id,'Approved')" class="btn btn-success"><i class="fa-solid fa-check"></i></button></td>
+            <td><button  (click)="updateStatus(item._id,'Rejected')" class="btn btn-danger ms-2"><i class="fa-solid fa-xmark"></i></button></td>
+          </div>
+          }
+          @else if (item.status=='Approved') {
+          <td><button class="btn btn-success">Approved</button></td>
+          }
+          @else {
+          <td><button class="btn btn-danger">Rejected</button></td>
+          }
+        </tr>
+        }
+        <!-- <tr>
+                <th scope="row">2</th>
+                <td>Zoro</td>
+                <td>zorogmail.com</td>
+                <td>Its a good site... I enjoyed it.</td>
+                
+              </tr> -->
+      </tbody>
+    </table>
+    <pagination-controls (pageChange)="p = $event"></pagination-controls>
+  </div>
+</div>

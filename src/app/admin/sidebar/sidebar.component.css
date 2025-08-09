@@ -1,0 +1,19 @@
+h6{
+    border: 2px solid yellowgreen;
+    padding: 5px;
+    margin-left: 30px;
+    box-shadow: 3px 2px 3px;
+    transition: transform 0.7s ease, background-color 0.3s ease;
+    border-radius: 5px;
+}
+
+h6:hover{
+    background-color: darkgreen;
+    transform: scale(1.1);
+}
+
+    
+
+
+
+

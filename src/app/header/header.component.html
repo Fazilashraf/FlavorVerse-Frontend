@@ -1,0 +1,49 @@
+<div class="container rounded">
+  <nav style="background-color: green" class="navbar navbar-expand-lg navbar-dark">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#">
+        <i style="color: yellow;" class="fa-solid fa-utensils me-2"></i> FlavorVerse
+      </a>
+      <button
+        data-mdb-collapse-init
+        class="navbar-toggler"
+        type="button"
+        data-mdb-target="#navbarNavAltMarkup"
+        aria-controls="navbarNavAltMarkup"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+      >
+        <i class="fas fa-bars"></i>
+      </button>
+      <div style="margin-left: 100px;" class="collapse navbar-collapse" id="navbarNavAltMarkup">
+        <div class="navbar-nav ms-5">
+          <a class="nav-link active" aria-current="page" href="/">Home</a>
+          <a class="nav-link active" aria-current="page" href="/allRecipes">Recipes</a>
+          <a class="nav-link active" aria-current="page" href="/about">About</a>
+          <a class="nav-link active" aria-current="page" href="/contact">Contact</a>
+        </div>
+        <div>
+          @if (isLoggedIn) {
+            <button  style="margin-left: 160px; color: aliceblue;border: 2px solid;" class="btn p-4" mat-button [matMenuTriggerFor]="menu">
+              <i class="fa-solid fa-user me-1"></i> Hi, {{loggedUserName}}
+            </button>
+            <mat-menu class="mt-2" #menu="matMenu">
+              <button mat-menu-item routerLink="/profile">Profile</button>
+              <button mat-menu-item routerLink="/savedRecipes">Saved Recipes</button>
+              <button (click)="logout()" mat-menu-item >Logout</button>
+            </mat-menu>
+          }
+          @else {
+            <button style="margin-left: 220px; color: aliceblue;border: 2px solid;" class="btn p-4" mat-button [matMenuTriggerFor]="menu">
+              <i class="fa-solid fa-user fs-3 me-1"></i>
+            </button>
+            <mat-menu #menu="matMenu">
+              <button mat-menu-item routerLink="/login">Login</button>
+              <button mat-menu-item routerLink="/register">Register</button>
+            </mat-menu>
+          }
+        </div>
+      </div>
+    </div>
+  </nav>
+</div>

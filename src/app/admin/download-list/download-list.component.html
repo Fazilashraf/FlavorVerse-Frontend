@@ -1,0 +1,32 @@
+<div class="row">
+    <div class="col-3">
+        <app-sidebar></app-sidebar>
+    </div>
+    <div class="col-9">
+        <h2 class="text-center mt-2 text-success">All Download Recipe List</h2>
+
+        <table class="table mt-4">
+            <thead>
+              <tr>
+                <th scope="col">#</th>
+                <th scope="col">Recipe ID</th>
+                <th scope="col">Recipe Name</th>
+                <th scope="col">Recipe Cuisine</th>
+                <th scope="col">Recipe Download Count</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (item of downloadList | paginate: { itemsPerPage: 5, currentPage: p };; track $index) {
+                <tr>
+                  <th scope="row">{{$index+1}}</th>
+                  <td>{{item._id}}</td>
+                  <td>{{item.name}}</td>
+                  <td>{{item.cuisine}}</td>
+                  <td>{{item.count}}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+          <pagination-controls (pageChange)="p = $event"></pagination-controls>
+    </div>
+</div>

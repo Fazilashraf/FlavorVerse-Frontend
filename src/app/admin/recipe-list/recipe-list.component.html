@@ -1,0 +1,50 @@
+<div class="row">
+    <div class="col-3">
+        <app-sidebar></app-sidebar>
+    </div>
+    <div class="col-9">
+        <h2 style="color: green;" class="text-center mt-2">All Recipe List</h2>
+
+        <div class="row">
+            <div class="col">
+                <button routerLink="/admin/addRecipe" class="btn btn-outline-primary mt-3 ms-4"><i
+                        class="fa-solid fa-plus"></i> Add New
+                    Recipe</button>
+            </div>
+            <div class="col">
+                <div class="d-flex">
+                    <input [(ngModel)]="searchKey" class="mt-3 ms-4 form-control w-75" type="search" name="" id=""
+                        placeholder="Search Recipe By Its Name!!!">
+                    <button style="height: 40px;" class="btn btn-dark ms-2 mt-3"><i
+                            class="fa-solid fa-magnifying-glass"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <table class="table mt-4">
+            <thead>
+                <tr>
+                    <th scope="col">#</th>
+                    <th scope="col">Name</th>
+                    <th scope="col">image</th>
+                    <th scope="col">Cuisine</th>
+                    <th scope="col">...</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (item of recipeList| search:searchKey | paginate: { itemsPerPage: 6, currentPage: p }; track $index) {
+                <tr>
+                    <th scope="row">{{$index+1}}</th>
+                    <td>{{item.name}}</td>
+                    <td><img width="50px" [src]="item.image" alt=""></td>
+                    <td>{{item.cuisine}}</td>
+                    <td><i routerLink="/admin/editRecipe/{{item._id}}" class="fa-solid fa-pen-to-square fs-5 text-warning"></i>
+                        <i class="fa-solid fa-trash ms-3 fs-5 text-danger"></i>
+                    </td>
+                </tr>
+                }
+            </tbody>
+        </table>
+        <pagination-controls (pageChange)="p = $event"></pagination-controls>
+    </div>
+</div>

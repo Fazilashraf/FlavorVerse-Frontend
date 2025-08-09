@@ -1,0 +1,28 @@
+<div class="row">
+    <div class="col-3">
+        <app-sidebar></app-sidebar>
+    </div>
+    <div class="col-9">
+        <h2 class="text-center mt-2 text-success">All Users List</h2>
+
+        <table class="table mt-4">
+            <thead>
+                <tr>
+                    <th scope="col">#</th>
+                    <th scope="col">Name</th>
+                    <th scope="col">Email</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (item of userList | paginate: { itemsPerPage: 6, currentPage: p }; track $index) {
+                <tr>
+                    <th scope="row">{{$index+1}}</th>
+                    <td>{{item.username}}</td>
+                    <td>{{item.email}}</td>
+                </tr>
+                }
+            </tbody>
+        </table>
+        <pagination-controls (pageChange)="p = $event"></pagination-controls>
+    </div>
+</div>

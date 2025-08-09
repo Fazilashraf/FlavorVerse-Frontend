@@ -1,0 +1,66 @@
+/* app.component.css */
+.image-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 350px; /* Adjust as needed */
+  }
+  
+  .rotate-image {
+    animation: rotate 2s linear ; /* Rotate continuously */
+  }
+  
+  @keyframes rotate {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+
+.card-container {
+  width: 250px;
+  transition: transform 0.3s;
+}
+.card-container:hover {
+  transform: scale(1.1);
+}
+
+.rotate-image{
+  transition: 3s;
+}
+
+.rotate-image:hover{
+  scale: 1.13;
+  transition: ease-in-out 1s;
+  rotate: 360deg;
+}
+
+
+.scroll-container {
+  display: flex;
+  gap: 3rem;
+  overflow-x: auto;
+  padding: 1rem;
+  scroll-behavior: smooth;
+  animation: scrollLeft 30s linear infinite;
+}
+
+.card-container {
+  min-width: 250px;
+  background-color: #f8f9fa;
+  flex-shrink: 0;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+@keyframes scrollLeft {
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(-300%);
+  }
+}

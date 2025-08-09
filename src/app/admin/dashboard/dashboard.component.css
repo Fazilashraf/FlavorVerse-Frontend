@@ -1,0 +1,8 @@
+.card:hover{
+    background-color: black;
+    transform: scale(1.1);
+}
+
+.card{
+    transition: transform 0.7s ease, background-color 0.3s ease;
+}

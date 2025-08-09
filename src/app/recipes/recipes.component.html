@@ -1,0 +1,61 @@
+<app-header></app-header>
+<div class="container mt-3">
+    <div class="row p-3">
+        <div class="col-4">
+            <h3>Filter</h3>
+        </div>
+        <div class="col">
+            <h2>All Recipes</h2>
+        </div>
+        <div class="col">
+            <input [(ngModel)]="searchKey" class="form-control" type="search" name="" id="" placeholder="Search Your Recipe Here !!">
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-4">
+            <button (click)="getAllRecipes()" class="btn btn-light mb-2"><b>All</b></button>
+            <br>
+            <button class="btn btn-light mb-2" data-bs-toggle="collapse" href="#collapseExample" role="button" aria-expanded="false" aria-controls="collapseExample"><b>Cuisine Type</b></button>
+            <div class="collapse" id="collapseExample">
+                <div class="row d-flex align-items-center">
+                  @for (item of cuisineType; track $index) {
+                    <div class="col-5 p-2">
+                        <button (click)="filterRecipe('cuisine',item)" class="btn ">{{item}}</button>
+                    </div>
+                  }
+                </div>
+              </div>
+            <br>
+            <button class="btn btn-light" data-bs-toggle="collapse" href="#collapseExample1" role="button" aria-expanded="false" aria-controls="collapseExample1"><b>Meal Type</b></button>
+            <div class="collapse" id="collapseExample1">
+                <div class="row d-flex align-items-center">
+                  @for (item of updateMealArray; track $index) {
+                    <div class="col-5 p-2">
+                        <button (click)="filterRecipe('mealType',item)" class="btn ">{{item}}</button>
+                    </div>
+                  }
+                </div>
+              </div>
+        </div>
+        <div class="col">
+            <div class="row mb-5">
+                @for (item of recipeList | search:searchKey | paginate: { itemsPerPage: 6, currentPage: p }; track $index) {
+                    <div class="col-4">
+                        <div (click)="viewRecipe(item._id)" class="card-container w-100 p-2 mb-4">
+                            <img [src]="item.image"
+                                class="card-img-top rounded" alt="Fissure in Sandstone" />
+                            <div class="card-body">
+                                <h6 class="card-title text-center">{{item.name}}</h6>
+                                <hr>
+                                <p style="color: gray;" class="card-text text-center"><span style="color: black;">Cuisine :</span> {{item.cuisine}}</p>
+                            </div>
+                        </div>
+                    </div>
+                }
+                <pagination-controls (pageChange)="p = $event"></pagination-controls>
+            </div>
+        </div>
+    </div>
+</div>
+<app-footer></app-footer>

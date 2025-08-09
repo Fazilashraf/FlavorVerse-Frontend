@@ -1,0 +1,122 @@
+<div class="row">
+  <div class="col-3">
+    <app-sidebar></app-sidebar>
+  </div>
+  <div class="col-9">
+    @if(id){
+    <h2 style="color: green;" class="text-center mt-2">Edit Recipe Details</h2>
+    }
+    @else {
+    <h2 style="color: green;" class="text-center mt-2">Add Recipe Details</h2>
+    }
+
+    <div style="width: 750px;" class="p-5 border shadow mt-4 ms-5 rounded">
+      <div class="d-flex">
+        <input [(ngModel)]="recipeDetails.name" class="w-50 p-1 form-control" type="text" name="" id=""
+          placeholder="Recipe Name">
+        <input [(ngModel)]="recipeDetails.cookTimeMinutes" class="ms-3 w-50 p-1 form-control" type="text" name="" id=""
+          placeholder="Recipe Cooking time In Minutes">
+      </div>
+
+      <div class="d-flex mt-3">
+        <input [(ngModel)]="recipeDetails.prepTimeMinutes" class="w-50 p-1 form-control" type="text" name="" id=""
+          placeholder="Recipe Preparation Time In Minutes">
+        <input [(ngModel)]="recipeDetails.servings" class="ms-3 w-50 p-1 form-control" type="text" name="" id=""
+          placeholder="Recipe Serving (Ex:4)">
+      </div>
+
+      <div class="d-flex mt-3">
+        <label for="cuisine">Choose Cuisine Type</label>
+        <label for="difficulty" style="margin-left: 170px;">Choose Mode Of Cooking</label>
+      </div>
+
+      <div class="d-flex">
+        <div>
+          <select [(ngModel)]="recipeDetails.cuisine" style="width: 320px;" class=" p-1 form-control" name="cuisine"
+            id="cuisine">
+            <option value="" hidden selected>Choose</option>
+            @for (item of cuisineType; track $index) {
+            <option [value]="item">{{item}}</option>
+            }
+          </select>
+        </div>
+        <div>
+          <select [(ngModel)]="recipeDetails.difficulty" style="width: 320px;" class="ms-3 p-1 form-control"
+            name="difficulty" id="difficulty">
+            <option value="" hidden selected>Choose</option>
+            <option value="Easy">Easy</option>
+            <option value="Medium">Medium</option>
+            <option value="Hard">Hard</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="d-flex mt-3">
+        <input [(ngModel)]="recipeDetails.image" class="w-50 p-1 form-control" type="text" name="" id=""
+          placeholder="Recipe Image URL">
+        <input [(ngModel)]="recipeDetails.caloriesPerServing" class="ms-3 w-50 p-1 form-control" type="text" name=""
+          id="" placeholder="Recipe Calorie Per Serving (Ex:350)">
+      </div>
+
+      <!-- [(ngModel)]="recipeDetails.ingredients"
+      [(ngModel)]="recipeDetails.instructions" -->
+
+      <div class="d-flex">
+        <div class="d-flex">
+          <textarea #Ingredients style="width: 250px; height: 80px;" class="form-control mt-3" name="" id=""
+            placeholder="Recipe Ingredients"></textarea>
+          <button (click)="addIngredients(Ingredients)" style="height: 50px;" class="btn btn-primary ms-2 mt-5"><i
+              class="fa-solid fa-plus"></i></button>
+        </div>
+
+
+        <div class="d-flex ms-3">
+          <textarea #Instruction style="width: 250px; height: 80px;" class="form-control mt-3" name="" id=""
+            placeholder="Recipe Cooking Instructions"></textarea>
+          <button (click)="addInstruction(Instruction)" style="height: 50px;" class="btn btn-primary ms-3 mt-5"><i
+              class="fa-solid fa-plus"></i></button>
+        </div>
+      </div>
+
+      <div class="d-flex justify-content-between">
+        <div>
+          @for (item of ingredientsArray; track $index) {
+          <div style="width: 320px;" class="d-flex justify-content-between p-2 border mt-2 rounded">
+            <p>{{item}}</p>
+            <i (click)="deleteIngredient(item)" class="fa-solid fa-trash ms-3 text-danger"></i>
+          </div>
+          }
+        </div>
+
+        <div>
+          @for (item of instructionArray; track $index) {
+          <div style="width: 320px;" class="d-flex justify-content-between p-2 border ms-3 mt-2 rounded">
+            <p>{{item}}</p>
+            <i (click)="deleteInstruction(item)" class="fa-solid fa-trash ms-3 text-danger"></i>
+          </div>
+          }
+        </div>
+      </div>
+
+      <!-- [(ngModel)]="recipeDetails.mealType" -->
+
+      <div style="height: 150px;" class="border p-3 mt-3 rounded">
+        <p class="text-center fs-5">Choose Meal Type Of Recipe: <span class="text-success">@for (item of mealArray;
+            track $index) { {{item}}, }</span></p>
+        @for (item of updateMealArray; track $index) {
+        <ul style="float: left; list-style: none;" class="d-flex">
+          <li><input (change)="selectMeal($event)" type="checkbox" [name]="item" [value]="item" id="meal"> {{item}}</li>
+        </ul>
+        }
+      </div>
+
+      @if(id){
+      <button (click)="updateRecipe()" style="margin-left: 270px;" class="btn btn-primary mt-3">Edit Recipe</button>
+      }
+      @else {
+      <button (click)="addRecipe()" style="margin-left: 270px;" class="btn btn-primary mt-3">Add Recipe</button>
+      }
+    </div>
+    <br>
+  </div>
+</div>

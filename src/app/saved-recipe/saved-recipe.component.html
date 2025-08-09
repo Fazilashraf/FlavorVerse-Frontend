@@ -1,0 +1,20 @@
+<app-header></app-header>
+<div class="container p-5">
+    <h2 class="mb-4 text-success">Your Saved Recipe Collections</h2>
+
+    <div class="row">
+        @for (item of savedList; track $index) {
+            <div class="col">
+                <div class="card-container w-75">
+                    <img [src]="item.image"
+                        class="card-img-top ms-2" alt="Fissure in Sandstone" />
+                    <div class="card-body">
+                        <h6 class="card-title text-center">{{item.name}}</h6>
+                        <button (click)="deleteSavedRecipe(item._id)" style="margin-left: 80px;" class="btn btn-outline-danger mt-2"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+<app-footer></app-footer>
